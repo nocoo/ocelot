@@ -15,6 +15,7 @@
     "katex": "0.19.1",
     "sharp": "0.35.5",
     "source-map-js": "1.2.2",
+    "ws": "8.23.0",
     "zod": "4.6.6"
   },
   "scripts": {
@@ -46,7 +47,7 @@
     "@fontsource-variable/source-serif-4": "5.3.1",
     "@nocoo/basalt": "^3.6.3",
     "@pierre/trees": "1.0.0-beta.6",
-    "jose": "6.2.18",
+    "jose": "6.2.19",
     "katex": "0.19.1",
     "mdast-util-to-string": "4.0.0",
     "mermaid": "12.4.0",
@@ -67,7 +68,7 @@
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.9",
     "@cloudflare/vitest-plugin": "1.9.0",
-    "@cloudflare/workers-types": "5.20261120.1",
+    "@cloudflare/workers-types": "5.20261129.1",
     "@playwright/test": "1.65.1",
     "@tailwindcss/vite": "4.3.5",
     "@types/hast": "3.0.5",
