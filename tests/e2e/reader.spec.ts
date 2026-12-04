@@ -355,7 +355,7 @@ test("full width persists and Raw shows the exact Markdown without another conte
     await route.fulfill({ response, json: body });
   });
   await open(page, illustrated);
-  await expect(page.locator(".embed-skeleton")).toHaveCount(0);
+  await expect(page.locator(".note-embed p")).toBeVisible();
   const article = page.locator(".article");
   const limited = (await article.boundingBox())?.width ?? 0;
   expect(limited).toBeGreaterThan(600);
@@ -367,6 +367,7 @@ test("full width persists and Raw shows the exact Markdown without another conte
   expect((await article.boundingBox())?.width).toBeGreaterThan(limited + 150);
   await page.reload();
   await expect(page.locator(".reading-grid")).toHaveClass(/is-full-width/);
+  await expect(page.locator(".note-embed p")).toBeVisible();
   const before = documents;
   await page.getByRole("button", { name: "查看 Markdown 原文" }).click();
   await expect(page.locator(".raw-markdown code")).toHaveText(raw, { useInnerText: false });
