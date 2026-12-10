@@ -28,14 +28,14 @@ afterEach(() => {
 });
 
 describe("nmem release policy", () => {
-  it("lets the deployment gate derive Wrangler from the frozen lockfile", () => {
+  it("pins cf CLI in package.json and pipeline deployment workflow", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
     const workflow = parseYaml(readFileSync(".github/workflows/pipeline.yml", "utf8"));
-    expect(manifest.devDependencies.wrangler).toMatch(/^\d+\.\d+\.\d+$/u);
-    const pin = workflow.jobs.deploy.with["wrangler-version"];
-    if (pin !== undefined && pin !== "lockfile")
-      expect(pin).toBe(manifest.devDependencies.wrangler);
-    expect(workflow.jobs.deploy.with["artifact-name"]).toBe("b1-dist");
+    expect(manifest.devDependencies.cf).toMatch(/^\d+\.\d+\.\d+$/u);
+    expect(workflow.jobs.deploy.with["deploy-cli"]).toBe("cf");
+    expect(workflow.jobs.deploy.with["cf-version"]).toBe(manifest.devDependencies.cf);
+    expect(workflow.jobs.deploy.with["artifact-name"]).toBe(`cf-output-\${{ github.sha }}`);
+    expect(workflow.jobs.deploy.with["artifact-path"]).toBe(".cloudflare/output");
   });
   const now = Date.parse("2026-09-11T12:00:00Z");
   const baseline = {
@@ -435,8 +435,15 @@ if (args[0] === "run" && args[1] === "list") {
   it("inspects storage, migrates before deployment, verifies the revision and stops on failures", () => {
     const { cwd, git, bin, cleanEnv } = fixture();
     cpSync(resolve("scripts/deploy.ts"), join(cwd, "scripts/deploy.ts"));
-    const config = { vars: { OWNER_EMAIL: "reader@example.test" }, account_id: "test-account" };
-    writeFileSync(join(cwd, "wrangler.jsonc"), JSON.stringify(config));
+    const dbUuid = "11111111-1111-4111-8111-111111111111";
+    const workerConfigPath = join(cwd, ".cloudflare/output/v1/workers/default/worker.config.json");
+    mkdirSync(join(cwd, ".cloudflare/output/v1/workers/default"), { recursive: true });
+    const workerConfig = { env: { OWNER_EMAIL: { type: "text", value: "reader@example.test" } } };
+    writeFileSync(workerConfigPath, JSON.stringify(workerConfig));
+    writeFileSync(
+      join(cwd, "cloudflare.config.ts"),
+      'export const PRODUCTION_ACCOUNT_ID = "test-account";\n',
+    );
     writeFileSync(join(cwd, "resources.json"), "[]");
     writeFileSync(
       join(bin, "bun"),
@@ -444,7 +451,8 @@ if (args[0] === "run" && args[1] === "list") {
 const fs = require("node:fs");
 const args = process.argv.slice(2);
 fs.appendFileSync("commands.log", JSON.stringify(args) + "\\n");
-if (args.join(" ") === "x wrangler d1 list --json") process.stdout.write(fs.readFileSync("resources.json", "utf8"));
+if (args.join(" ") === "x cf -q d1 list") process.stdout.write(fs.readFileSync("resources.json", "utf8"));
+if (args.join(" ") === "x cf -q d1 create --name ocelot --primary-location-hint apac") process.stdout.write(JSON.stringify({ name: "ocelot", uuid: ${JSON.stringify(dbUuid)} }));
 if (args.includes("apply") && process.env.OCELOT_TEST_FAIL === "migrate") process.exit(5);
 `,
       { mode: 0o755 },
@@ -468,20 +476,27 @@ if (args.includes("apply") && process.env.OCELOT_TEST_FAIL === "migrate") proces
     const initial = deploy();
     expect(initial.status, initial.stderr).toBe(0);
     expect(initial.commands).toEqual([
-      ["x", "wrangler", "d1", "list", "--json"],
-      ["x", "wrangler", "d1", "create", "ocelot", "--location", "apac", "--update-config=false"],
-      ["x", "wrangler", "d1", "migrations", "apply", "ocelot", "--remote"],
+      ["x", "cf", "-q", "d1", "list"],
+      ["x", "cf", "-q", "d1", "create", "--name", "ocelot", "--primary-location-hint", "apac"],
+      ["x", "cf", "d1", "migrations", "apply", dbUuid],
       [
         "x",
-        "wrangler",
+        "cf",
         "deploy",
+        "--prebuilt",
         "--tag",
         `v0.1.0-${revision}`,
         "--message",
         `Ocelot v0.1.0 (${revision})`,
       ],
     ]);
-    writeFileSync(join(cwd, "resources.json"), '[{"name":"ocelot"},{"name":"another-app"}]');
+    writeFileSync(
+      join(cwd, "resources.json"),
+      JSON.stringify([
+        { name: "ocelot", uuid: dbUuid },
+        { name: "another-app", uuid: "22222222-2222-4222-8222-222222222222" },
+      ]),
+    );
     const existing = deploy();
     expect(existing.status).toBe(0);
     expect(existing.commands.some((args) => args.includes("create"))).toBe(false);
@@ -489,8 +504,8 @@ if (args.includes("apply") && process.env.OCELOT_TEST_FAIL === "migrate") proces
     expect(failed.status).not.toBe(0);
     expect(failed.commands).toHaveLength(2);
     expect(deploy({ CLOUDFLARE_ACCOUNT_ID: "wrong-account" }).commands).toEqual([]);
-    config.vars.OWNER_EMAIL = "unconfigured";
-    writeFileSync(join(cwd, "wrangler.jsonc"), JSON.stringify(config));
+    workerConfig.env.OWNER_EMAIL.value = "unconfigured";
+    writeFileSync(workerConfigPath, JSON.stringify(workerConfig));
     const unconfigured = deploy();
     expect(unconfigured.status).not.toBe(0);
     expect(unconfigured.commands).toEqual([]);

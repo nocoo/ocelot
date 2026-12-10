@@ -15,5 +15,14 @@
     "noUnusedParameters": true,
     "types": ["vite/client", "@cloudflare/workers-types", "@cloudflare/vitest-plugin/types", "node"]
   },
-  "include": ["src", "worker", "mock", "fixtures", "tests", "scripts/**/*.ts", "*.ts"]
+  "include": [
+    ".cloudflare/types/index.d.ts",
+    "src",
+    "worker",
+    "mock",
+    "fixtures",
+    "tests",
+    "scripts/**/*.ts",
+    "*.ts"
+  ]
 }

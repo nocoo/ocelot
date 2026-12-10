@@ -2,6 +2,9 @@ import type { ConnectionStatus, RecentNote, Repository, VaultFile } from "../src
 import { canonicalPath } from "../src/models/vault";
 import { HttpError, readJson, readLimited } from "./http";
 
+export type WorkerBindings = {
+  [K in keyof Cloudflare.Env]: Cloudflare.Env[K] extends string ? string : Cloudflare.Env[K];
+};
 export type Bindings = Omit<WorkerBindings, "ASSETS">;
 export type Transport = (request: Request) => Promise<Response>;
 export const gitSha = /^[a-f0-9]{40}$/u;

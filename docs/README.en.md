@@ -44,8 +44,8 @@ bun run dev
 ```
 
 Open <https://ocelot.dev.hexly.ai/> with [local Caddy HTTPS](11-local-https.md)
-(direct diagnostic port: `7049`). The demo uses a real local Wrangler Worker, SQLite D1 and disk-backed R2.
-It needs no PAT or Cloudflare account and stores its data under `.wrangler/state`.
+(direct diagnostic port: `7049`). The demo uses a real local Cloudflare CLI (`cf dev`) Worker, SQLite D1 and disk-backed R2.
+It needs no PAT or Cloudflare account and stores its data under `.cloudflare/state`.
 
 Synthetic fixtures provide three repositories, 1,177 visible notes in the main vault, original images and two Git revisions.
 The welcome note links to a 48-chapter article with 144 outline entries and illustrated Markdown examples with varied image dimensions.
@@ -70,7 +70,7 @@ bun x playwright install webkit
 bun run test:e2e
 ```
 
-Vitest checks non-View logic and the Worker. Playwright uses an independent Wrangler instance and production frontend to verify reading, navigation, authentication, caching and accessibility. Historical results and support boundaries are in the [runtime and verification record](05-runtime-contract-and-verification.md).
+Vitest checks non-View logic and the Worker. Playwright uses an independent `cf dev --mode test` instance to verify reading, navigation, authentication, caching and accessibility. Historical results and support boundaries are in the [runtime and verification record](05-runtime-contract-and-verification.md).
 
 ## Stack
 

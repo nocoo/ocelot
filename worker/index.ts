@@ -1,5 +1,6 @@
 import { handleApi, isPublicLive, publicLive } from "./app";
 import { verifyAccess } from "./auth";
+import type { WorkerBindings } from "./github";
 import { failure, securityHeaders } from "./http";
 import { cleanup } from "./store";
 

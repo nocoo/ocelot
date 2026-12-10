@@ -4,24 +4,44 @@ import { resolve } from "node:path";
 import { version } from "../package.json";
 
 process.chdir(resolve(import.meta.dirname, ".."));
-const config = JSON.parse(readFileSync("wrangler.jsonc", "utf8"));
-if (!config.vars.OWNER_EMAIL.includes("@"))
+const workerConfig = JSON.parse(
+  readFileSync(".cloudflare/output/v1/workers/default/worker.config.json", "utf8"),
+) as { env?: { OWNER_EMAIL?: { value?: string } } };
+const ownerEmail = workerConfig.env?.OWNER_EMAIL?.value ?? "";
+if (!ownerEmail.includes("@"))
   throw new Error("Configure the single Access OWNER_EMAIL before deploying.");
-if (process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_ACCOUNT_ID !== config.account_id)
-  throw new Error("CLOUDFLARE_ACCOUNT_ID must match wrangler.jsonc.");
+
+const configSource = readFileSync("cloudflare.config.ts", "utf8");
+const accountMatch =
+  configSource.match(/accountId:\s*"([^"]+)"/u) ??
+  configSource.match(/PRODUCTION_ACCOUNT_ID\s*=\s*"([^"]+)"/u);
+if (
+  process.env.CLOUDFLARE_ACCOUNT_ID &&
+  accountMatch &&
+  process.env.CLOUDFLARE_ACCOUNT_ID !== accountMatch[1]
+)
+  throw new Error("CLOUDFLARE_ACCOUNT_ID must match cloudflare.config.ts.");
+
 const revision = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-const databases: { name: string }[] = JSON.parse(
-  execFileSync("bun", ["x", "wrangler", "d1", "list", "--json"], { encoding: "utf8" }),
-);
-function wrangler(...args: string[]) {
-  execFileSync("bun", ["x", "wrangler", ...args], { stdio: "inherit" });
+function cfJson(...args: string[]): unknown {
+  return JSON.parse(execFileSync("bun", ["x", "cf", "-q", ...args], { encoding: "utf8" }));
 }
-if (!databases.some((database) => database.name === "ocelot"))
-  wrangler("d1", "create", "ocelot", "--location", "apac", "--update-config=false");
-// Name lookup is supported by pinned Wrangler; migrate before any new code receives traffic.
-wrangler("d1", "migrations", "apply", "ocelot", "--remote");
-wrangler(
+function cf(...args: string[]) {
+  execFileSync("bun", ["x", "cf", ...args], { stdio: "inherit" });
+}
+const databases = cfJson("d1", "list") as { name: string; uuid: string }[];
+let database = databases.find((entry) => entry.name === "ocelot");
+if (!database) {
+  database = cfJson("d1", "create", "--name", "ocelot", "--primary-location-hint", "apac") as {
+    name: string;
+    uuid: string;
+  };
+}
+// Migrate before any new code receives traffic; cf CLI requires the D1 database UUID.
+cf("d1", "migrations", "apply", database.uuid);
+cf(
   "deploy",
+  "--prebuilt",
   "--tag",
   `v${version}-${revision}`,
   "--message",

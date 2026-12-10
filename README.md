@@ -44,8 +44,8 @@ bun run dev
 ```
 
 打开 **<https://ocelot.dev.hexly.ai/>**（[Caddy 配置](docs/11-local-https.md)，
-直连诊断端口 `7049`）。使用真实 Wrangler 本地 Worker、SQLite D1
-和磁盘 R2，无需 PAT 或 Cloudflare 账户。开发数据保存在 `.wrangler/state`。
+直连诊断端口 `7049`）。使用真实 Cloudflare CLI (`cf dev`) 本地 Worker、SQLite D1
+和磁盘 R2，无需 PAT 或 Cloudflare 账户。开发数据保存在 `.cloudflare/state`。
 
 示例包含 3 个合成仓库、1,177 篇可见主库笔记、原创图片和两个 Git 版本。
 入口提供 48 章长文、144 项目录、各种比例的图片及 Markdown 图文排版样例。
@@ -70,7 +70,7 @@ bun x playwright install webkit
 bun run test:e2e
 ```
 
-Vitest 检查非 View 逻辑与 Worker；Playwright 使用独立 Wrangler 和生产前端验证阅读、导航、鉴权、缓存与无障碍。历史结果和支持边界见[运行契约与验收记录](docs/05-runtime-contract-and-verification.md)。
+Vitest 检查非 View 逻辑与 Worker；Playwright 使用独立 `cf dev --mode test` 实例验证阅读、导航、鉴权、缓存与无障碍。历史结果和支持边界见[运行契约与验收记录](docs/05-runtime-contract-and-verification.md)。
 
 ## 技术栈
 

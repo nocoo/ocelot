@@ -1,4 +1,5 @@
 import { createRemoteJWKSet, customFetch, type JWTVerifyGetKey, jwtVerify } from "jose";
+import type { WorkerBindings } from "./github";
 import { HttpError, readLimited } from "./http";
 
 export async function publicKeys(input: string, init?: RequestInit): Promise<Response> {

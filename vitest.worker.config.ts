@@ -4,8 +4,17 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [
     cloudflareTest(async () => ({
-      wrangler: { configPath: "./wrangler.local.jsonc" },
-      miniflare: { bindings: { TEST_MIGRATIONS: await readD1Migrations("./migrations") } },
+      config: "./cloudflare.config.ts",
+      miniflare: {
+        bindings: {
+          ACCESS_TEAM_DOMAIN: "https://local.invalid",
+          ACCESS_AUD: "local",
+          OWNER_EMAIL: "reader@ocelot.local",
+          GITHUB_TOKEN_EXPIRES_AT: "",
+          GITHUB_TOKEN: "synthetic-local-credential",
+          TEST_MIGRATIONS: await readD1Migrations("./migrations"),
+        },
+      },
     })),
   ],
   test: {

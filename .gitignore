@@ -1,7 +1,7 @@
 node_modules/
 dist/
 coverage/
-.wrangler/
+.cloudflare/
 output/
 playwright-report/
 test-results/

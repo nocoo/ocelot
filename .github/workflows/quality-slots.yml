@@ -11,7 +11,6 @@ env:
   BUN_VERSION: "1.4.0"
   NODE_VERSION: "26.12.1"
   CI: "true"
-  WRANGLER_SEND_METRICS: "false"
 
 jobs:
   s1-types:
@@ -27,10 +26,7 @@ jobs:
           runtime-version: ${{ env.BUN_VERSION }}
           node-version: ${{ env.NODE_VERSION }}
           install-policy: "project"
-      - run: |
-          bun run types
-          git diff --exit-code -- worker/worker-configuration.d.ts
-          bun run typecheck
+      - run: bun run cf:typegen && bun run typecheck
       - name: Record SHA
         id: record-sha
         if: always()
@@ -119,8 +115,8 @@ jobs:
       - run: bun run build
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: b1-dist
-          path: dist
+          name: cf-output-${{ github.sha }}
+          path: .cloudflare/output
           retention-days: 1
       - name: Record SHA
         id: record-sha
@@ -189,8 +185,8 @@ jobs:
           install-policy: "project"
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: b1-dist
-          path: dist
+          name: cf-output-${{ github.sha }}
+          path: .cloudflare/output
       - uses: nocoo/base-ci/.github/actions/setup-playwright@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
         with:
           package-manager: bun
@@ -228,8 +224,8 @@ jobs:
           install-policy: "project"
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: b1-dist
-          path: dist
+          name: cf-output-${{ github.sha }}
+          path: .cloudflare/output
       - run: bun run worker:check
       - name: Record SHA
         id: record-sha
