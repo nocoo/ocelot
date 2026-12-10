@@ -28,5 +28,6 @@ export default defineConfig({
     url: "http://127.0.0.1:27049/api/session",
     reuseExistingServer: false,
     timeout: 60_000,
+    gracefulShutdown: { signal: "SIGTERM", timeout: 10_000 },
   },
 });
