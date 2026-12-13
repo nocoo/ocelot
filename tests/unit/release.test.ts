@@ -484,6 +484,7 @@ if (args.includes("apply") && process.env.OCELOT_TEST_FAIL === "migrate") proces
         "cf",
         "deploy",
         "--prebuilt",
+        "--force",
         "--tag",
         `v0.1.0-${revision}`,
         "--message",

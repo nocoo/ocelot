@@ -39,9 +39,11 @@ if (!database) {
 }
 // Migrate before any new code receives traffic; cf CLI requires the D1 database UUID.
 cf("d1", "migrations", "apply", database.uuid);
+// Allow CI upload to override dashboard-modified state (cf 1.1.0 aborts strict CI diffs on D1 name-vs-id and observability defaults).
 cf(
   "deploy",
   "--prebuilt",
+  "--force",
   "--tag",
   `v${version}-${revision}`,
   "--message",
