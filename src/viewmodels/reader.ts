@@ -37,13 +37,7 @@ export interface Reading extends DocumentContent {
   embeds: Record<string, EmbedPreview>;
 }
 export type DialogName =
-  | "search"
-  | "repositories"
-  | "connection"
-  | "preferences"
-  | "local"
-  | "recent"
-  | null;
+  "search" | "repositories" | "connection" | "preferences" | "local" | "recent" | null;
 
 export interface LightboxImage {
   src: string;
