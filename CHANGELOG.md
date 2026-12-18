@@ -2,6 +2,12 @@
 
 Release entries are generated from Git commits by `bun run release`.
 
+## [0.3.9] - 2026-12-18
+
+### Changed
+
+- Bump `nocoo/base-ci` pins to `v2026.27` and Node.js to `26.15.1` (CVE-2026-143945).
+
 ## [0.3.8] - 2026-11-20
 
 ### Changed
