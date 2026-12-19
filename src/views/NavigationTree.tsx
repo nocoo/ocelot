@@ -1,5 +1,6 @@
 import { FileTree, useFileTree } from "@pierre/trees/react";
 import { useEffect, useRef } from "react";
+
 import type { Snapshot } from "../models/contracts";
 import { ancestorDirectories } from "../models/vault";
 import type { ReaderState } from "../viewmodels/reader";

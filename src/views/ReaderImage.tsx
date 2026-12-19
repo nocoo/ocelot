@@ -8,6 +8,7 @@ import {
 } from "@nocoo/basalt/components/dialog";
 import { ImageOff, Minimize2, X, ZoomIn } from "@nocoo/basalt/icons";
 import { useRef } from "react";
+
 import type { LightboxImage, ReaderViewModel } from "../viewmodels/reader";
 
 export function ReaderImage({
@@ -84,7 +85,7 @@ export function ImageLightbox({
         </DialogDescription>
         <section
           className={`lightbox-stage ${image?.zoomed ? "is-zoomed" : ""}`}
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: The original-size image viewport supports keyboard scrolling.
+          // The original-size image viewport supports keyboard scrolling.
           tabIndex={0}
           aria-label="图片，可滚动查看原图"
         >

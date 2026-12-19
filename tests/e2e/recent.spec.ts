@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+
 import type { RecentPage, Snapshot } from "../../src/models/contracts";
 
 const origin = "http://127.0.0.1:27049";

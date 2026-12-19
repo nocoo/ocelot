@@ -44,7 +44,7 @@ export function resolveLink(
   } catch {
     return missing;
   }
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: Reject control characters in untrusted Markdown destinations.
+  // eslint-disable-next-line no-control-regex -- Reject control characters in untrusted Markdown destinations.
   if (!value || /[\u0000-\u001f\u007f\\]/u.test(value)) return missing;
   if (/^(https?:\/\/|mailto:)/iu.test(value) && !wiki)
     return { kind: "external", path: value, anchor: "" };

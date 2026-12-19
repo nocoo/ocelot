@@ -1,10 +1,12 @@
+import { afterEach, describe, expect, it, vi } from "bun:test";
 import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as pause } from "node:timers/promises";
-import { afterEach, describe, expect, it, vi } from "vitest";
+
 import { parse as parseYaml } from "yaml";
+
 import {
   assertDeploymentTag,
   assertWorkflowSuccess,
@@ -238,7 +240,11 @@ describe("nmem release policy", () => {
       expect(outgoing).toHaveBeenCalledTimes(1);
       expect(pause).not.toHaveBeenCalled();
     }
-    outgoing.mockClear().mockImplementation(async () => new Response(null, { status: 503 }));
+    outgoing.mockClear().mockImplementation(
+      Object.assign(async () => new Response(null, { status: 503 }), {
+        preconnect: fetch.preconnect,
+      }),
+    );
     await expect(verifyAccessDomain()).rejects.toThrow(/must redirect/);
     expect(outgoing).toHaveBeenCalledTimes(12);
     expect(pause).toHaveBeenCalledTimes(11);
@@ -250,7 +256,7 @@ describe("nmem release policy", () => {
   });
 });
 
-describe("release CLI preflight and read-only preview", { timeout: 30_000 }, () => {
+describe("release CLI preflight and read-only preview", () => {
   const directories: string[] = [];
   afterEach(() => {
     for (const directory of directories.splice(0))
@@ -383,7 +389,7 @@ if (args[0] === "run" && args[1] === "list") {
     expect(tag).toBeGreaterThan(deployment);
     const body = readFileSync(notes, "utf8");
     expect(body).toContain("[Verified pipeline](https://github.com/nocoo/ocelot/actions/runs/11)");
-  });
+  }, 30_000);
   it.each(["ci-failure", "deploy-failure", "wrong-sha", "skipped-deploy", "main-moved"])(
     "does not create a tag or Release after %s",
     (mode) => {
@@ -393,6 +399,7 @@ if (args[0] === "run" && args[1] === "list") {
       expect(commands().some((call) => call[0] === "gh" && call[1] === "release")).toBe(false);
       expect(git("status", "--porcelain")).toBe("");
     },
+    30_000,
   );
   it("retries an untagged version after deployment recovery without another version increment", () => {
     const { cli, git, cwd, cleanEnv } = publication("deploy-failure");
@@ -403,7 +410,7 @@ if (args[0] === "run" && args[1] === "list") {
     expect(result.status, result.stderr).toBe(0);
     expect(git("tag", "--list")).toBe("v0.2.0");
     expect(git("log", "--format=%s").match(/chore: release v0.2.0/gu)).toHaveLength(1);
-  });
+  }, 30_000);
   it("previews a fresh repository without changing files or refs or calling remote commands", () => {
     const { cwd, git, cli } = fixture();
     const before = git("show-ref");

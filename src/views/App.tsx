@@ -70,6 +70,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+
 import { version } from "../../package.json";
 import { connectionPresentation } from "../models/connection";
 import { changedFiles, fileTitle, isMarkdown } from "../models/vault";
@@ -159,7 +160,7 @@ function Reader({ model }: { model: ReaderViewModel }) {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Every completed navigation closes the mobile drawer, including same-note anchors.
+  // Every completed navigation closes the mobile drawer, including same-note anchors.
   useEffect(() => {
     if (compact) setCollapsed(true);
   }, [compact, state.navigation.version]);
@@ -663,7 +664,7 @@ function Reader({ model }: { model: ReaderViewModel }) {
                         </span>
                       </div>
                       {state.raw ? (
-                        // biome-ignore lint/a11y/noNoninteractiveTabindex: Raw Markdown can scroll horizontally with the keyboard.
+                        // Scrollable raw Markdown viewport needs keyboard focus.
                         <section className="raw-markdown" tabIndex={0} aria-label="Markdown 原文">
                           <pre>
                             <code>{reading.content}</code>

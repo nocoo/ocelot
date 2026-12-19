@@ -8,6 +8,7 @@ import {
 } from "@nocoo/basalt/components/dropdown-menu";
 import { BookOpen, Ellipsis, Folder } from "@nocoo/basalt/icons";
 import { useRef } from "react";
+
 import type { Snapshot } from "../models/contracts";
 import { ancestorDirectories, fileTitle } from "../models/vault";
 

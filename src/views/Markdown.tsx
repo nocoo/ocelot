@@ -6,6 +6,7 @@ import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+
 import type { Snapshot } from "../models/contracts";
 import { readingSchema, rehypeReadingAnchors, remarkObsidian } from "../models/document";
 import { renderUrl } from "../models/links";
@@ -130,7 +131,7 @@ export const Markdown = memo(function Markdown({
         return <pre>{children}</pre>;
       },
       table: ({ children }) => (
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: A scrollable table needs keyboard focus for horizontal scrolling.
+        // Scrollable table needs keyboard focus for horizontal scrolling.
         <section className="table-scroll" tabIndex={0} aria-label="表格，可横向滚动">
           <table>{children}</table>
         </section>

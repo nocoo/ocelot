@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
 import { afterEach, describe, expect, it, vi } from "vitest";
+
 import { version } from "../../package.json";
 import { handleApi } from "../../worker/app";
 import production from "../../worker/index";

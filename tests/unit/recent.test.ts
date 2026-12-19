@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { isHomeDocument, latestNotes, recentCandidates } from "../../src/models/recent";
 
 const file = (path: string, size = 20) => ({ path, size, sha: "a".repeat(40) });

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { type APIRequestContext, test as base, expect, type Page } from "@playwright/test";
+import { type APIRequestContext, expect, type Page, test as base } from "@playwright/test";
+
 import manifest from "../../package.json" with { type: "json" };
 import type { Repository, Scenario } from "../../src/models/contracts";
 

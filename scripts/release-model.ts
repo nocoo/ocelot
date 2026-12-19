@@ -9,10 +9,13 @@ export function parseVersion(value: string): [number, number, number] {
   return parts as [number, number, number];
 }
 
-export function releaseOptions(args: string[]) {
+export function releaseOptions(args: string[]): {
+  requested: string | undefined;
+  dryRun: boolean;
+} {
   const positional = args.filter((argument) => argument !== "--" && argument !== "--dry-run");
   if (positional.length > 1) throw new Error("Pass one bump type or explicit version.");
-  const requested = positional[0];
+  const requested: string | undefined = positional[0];
   if (requested && !["patch", "minor", "major"].includes(requested)) parseVersion(requested);
   return { requested, dryRun: args.includes("--dry-run") };
 }

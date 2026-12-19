@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Isolated probes for `.husky/pre-commit` (index-snapshot L1).
+ * Isolated probes for `.githooks/pre-commit` (index-snapshot L1).
  * Uses temporary git repos under TMPDIR; does not mutate the real index.
  */
 import { execFileSync, spawnSync } from "node:child_process";
@@ -26,8 +26,9 @@ const fixtureSource = `export function gateReady(value: unknown): boolean {
   return typeof value === "string" && value.trim().length > 0;
 }
 `;
-const passingTest = `import { expect, it } from "vitest";
-import { gateReady } from "../src/gate-fixture";
+const passingTest = `import { expect, it } from "bun:test";
+
+import { gateReady } from "../../src/gate-fixture";
 
 it("accepts trimmed text", () => {
   expect(gateReady("a")).toBe(true);
@@ -44,26 +45,11 @@ const minimalTsconfig = `{
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "verbatimModuleSyntax": true
+    "verbatimModuleSyntax": true,
+    "types": ["bun"]
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "tests/unit/**/*.ts"]
 }
-`;
-
-const minimalVitest = `import { defineConfig } from "vitest/config";
-
-export default defineConfig({
-  test: {
-    environment: "node",
-    include: ["tests/gate-fixture.test.ts"],
-    coverage: {
-      provider: "v8",
-      include: ["src/gate-fixture.ts", "src/gate-gap.ts"],
-      reporter: ["text", "json-summary"],
-      thresholds: { statements: 80, branches: 80, functions: 80, lines: 80 },
-    },
-  },
-});
 `;
 
 function check(name, ok, detail = "") {
@@ -86,6 +72,10 @@ function scratchOf(dir) {
   return scratch;
 }
 
+function readdir(dir) {
+  return execFileSync("ls", ["-A", dir], { encoding: "utf8" }).trim().split("\n").filter(Boolean);
+}
+
 function resultOf(scratch, result) {
   return {
     status: result.status,
@@ -95,17 +85,14 @@ function resultOf(scratch, result) {
   };
 }
 
-function readdir(dir) {
-  return execFileSync("ls", ["-A", dir], { encoding: "utf8" }).trim().split("\n").filter(Boolean);
-}
-
 function snapshotGone(leftovers) {
   return leftovers.every((name) => !name.startsWith("ocelot-index-"));
 }
 
 function fixture(name, extra = {}) {
   const dir = join(owned, name);
-  for (const part of ["src", "tests", ".husky"]) mkdirSync(join(dir, part), { recursive: true });
+  for (const part of ["src", "tests/unit", ".githooks"])
+    mkdirSync(join(dir, part), { recursive: true });
 
   execFileSync("git", ["init", "-q"], { cwd: dir });
   execFileSync("git", ["config", "user.email", "l1-gate@example.com"], { cwd: dir });
@@ -114,21 +101,20 @@ function fixture(name, extra = {}) {
   writeFileSync(join(dir, ".gitignore"), "node_modules\ncoverage\n.tmp\n.cache\n");
   writeFileSync(join(dir, "package.json"), readFileSync(join(repo, "package.json"), "utf8"));
   writeFileSync(join(dir, "bun.lock"), readFileSync(join(repo, "bun.lock"), "utf8"));
-  writeFileSync(join(dir, "vitest.config.ts"), extra.vitest ?? minimalVitest);
+  writeFileSync(join(dir, "bunfig.toml"), readFileSync(join(repo, "bunfig.toml"), "utf8"));
   writeFileSync(join(dir, "tsconfig.json"), extra.tsconfig ?? minimalTsconfig);
-  writeFileSync(join(dir, "biome.json"), readFileSync(join(repo, "biome.json"), "utf8"));
   writeFileSync(
-    join(dir, ".husky/pre-commit"),
-    readFileSync(join(repo, ".husky/pre-commit"), "utf8"),
+    join(dir, ".githooks/pre-commit"),
+    readFileSync(join(repo, ".githooks/pre-commit"), "utf8"),
   );
-  chmodSync(join(dir, ".husky/pre-commit"), 0o755);
+  chmodSync(join(dir, ".githooks/pre-commit"), 0o755);
 
   writeFileSync(join(dir, "src/gate-fixture.ts"), fixtureSource);
   if (!extra.skipTest) {
-    writeFileSync(join(dir, "tests/gate-fixture.test.ts"), extra.test ?? passingTest);
+    writeFileSync(join(dir, "tests/unit/gate-fixture.test.ts"), extra.test ?? passingTest);
   }
   if (extra.badLint) writeFileSync(join(dir, "src/gate-lint.ts"), extra.badLint);
-  if (extra.uncovered) writeFileSync(join(dir, "src/gate-gap.ts"), extra.uncovered);
+  if (extra.badFmt) writeFileSync(join(dir, "src/gate-fmt.ts"), extra.badFmt);
   if (extra.badTypes) writeFileSync(join(dir, "src/gate-types.ts"), extra.badTypes);
 
   symlinkSync(join(repo, "node_modules"), join(dir, "node_modules"));
@@ -137,23 +123,22 @@ function fixture(name, extra = {}) {
     ".gitignore",
     "package.json",
     "bun.lock",
-    "vitest.config.ts",
+    "bunfig.toml",
     "tsconfig.json",
-    "biome.json",
-    "tests/gate-fixture.test.ts",
+    "tests/unit/gate-fixture.test.ts",
     "src/gate-fixture.ts",
-    ".husky/pre-commit",
+    ".githooks/pre-commit",
   ].filter((p) => existsSync(join(dir, p)));
 
   if (extra.badLint) paths.push("src/gate-lint.ts");
-  if (extra.uncovered) paths.push("src/gate-gap.ts");
+  if (extra.badFmt) paths.push("src/gate-fmt.ts");
   if (extra.badTypes) paths.push("src/gate-types.ts");
 
   execFileSync("git", ["add", "--", ...paths], { cwd: dir });
 
   if (extra.worktreeTypes) writeFileSync(join(dir, "src/gate-types.ts"), extra.worktreeTypes);
   if (extra.worktreeTest)
-    writeFileSync(join(dir, "tests/gate-fixture.test.ts"), extra.worktreeTest);
+    writeFileSync(join(dir, "tests/unit/gate-fixture.test.ts"), extra.worktreeTest);
 
   return dir;
 }
@@ -162,7 +147,7 @@ function runHook(dir, { env = {}, timeout } = {}) {
   const scratch = scratchOf(dir);
   return resultOf(
     scratch,
-    spawnSync("sh", [".husky/pre-commit"], {
+    spawnSync("sh", [".githooks/pre-commit"], {
       cwd: dir,
       env: { ...process.env, TMPDIR: scratch, ...env },
       encoding: "utf8",
@@ -207,35 +192,28 @@ try {
   const ut = runHook(utDir);
   check(
     "staged unit test failure rejects",
-    ut.status !== 0 && /AssertionError|expected false|FAIL/i.test(ut.output),
+    ut.status !== 0 && /fail|expected|Received/i.test(ut.output),
     ut.output,
   );
 
-  const gapBody = `export function gateGap(): number {
-  if (Math.random() > 2) return 1;
-  return 0;
-}
-`;
-  const coverageDir = fixture("coverage-low", { uncovered: gapBody });
-  const coverage = runHook(coverageDir);
-  check(
-    "coverage below floor rejects",
-    coverage.status !== 0 && /threshold|Coverage/i.test(coverage.output),
-    coverage.output,
-  );
-
   const lintDir = fixture("lint-error", {
-    badLint: `export function gateLint(): void {
-  const value: any = 1;
-  void value;
-}
-`,
+    badLint: `export function gateLint(): void {\n  const value: any = 1;\n  void value;\n}\n`,
   });
   const lint = runHook(lintDir);
   check(
-    "biome error rejects",
-    lint.status !== 0 && /noExplicitAny|error|lint/i.test(lint.output),
+    "bun lint error rejects",
+    lint.status !== 0 && /no-explicit-any|error|lint/i.test(lint.output),
     lint.output,
+  );
+
+  const fmtDir = fixture("fmt-error", {
+    badFmt: `export   const unformatted=1\n`,
+  });
+  const fmt = runHook(fmtDir);
+  check(
+    "bun fmt error rejects",
+    fmt.status !== 0 && /formatting|fmt/i.test(fmt.output),
+    fmt.output,
   );
 
   const missingBin = join(owned, "bin");
@@ -250,6 +228,24 @@ try {
     "missing bun rejects",
     missing.status !== 0 && /bun is required/i.test(missing.output),
     missing.output,
+  );
+
+  const noGitleaksBin = join(owned, "bin-no-gitleaks");
+  mkdirSync(noGitleaksBin, { recursive: true });
+  symlinkSync(
+    execFileSync("command", ["-v", "git"], { encoding: "utf8", shell: true }).trim(),
+    join(noGitleaksBin, "git"),
+  );
+  symlinkSync(
+    execFileSync("command", ["-v", "bun"], { encoding: "utf8", shell: true }).trim(),
+    join(noGitleaksBin, "bun"),
+  );
+  const noGitleaksDir = fixture("missing-gitleaks");
+  const noGitleaks = runHook(noGitleaksDir, { env: { PATH: `${noGitleaksBin}:/usr/bin:/bin` } });
+  check(
+    "missing gitleaks rejects",
+    noGitleaks.status !== 0 && /gitleaks is required/i.test(noGitleaks.output),
+    noGitleaks.output,
   );
 
   check("repository index untouched", rootIndex() === indexBefore);

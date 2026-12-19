@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
+
 import { version } from "../package.json";
 import { assertDeploymentTag, deploymentVersion, verifyAccessDomain } from "./release-model.ts";
 
@@ -11,8 +12,7 @@ function cfJson(...args: string[]): unknown {
   return JSON.parse(execFileSync("bun", ["x", "cf", "-q", ...args], { encoding: "utf8" }));
 }
 const deployments = cfJson("workers", "deployments", "list", "--worker", "ocelot") as
-  | { deployments?: unknown[] }
-  | unknown[];
+  { deployments?: unknown[] } | unknown[];
 const latest = Array.isArray(deployments) ? deployments[0] : deployments?.deployments?.[0];
 const id = deploymentVersion(latest);
 assertDeploymentTag(

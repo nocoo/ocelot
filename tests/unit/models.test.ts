@@ -1,10 +1,12 @@
+import { describe, expect, it } from "bun:test";
+
 import type { Root as HtmlRoot } from "hast";
 import type { Root } from "mdast";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
-import { describe, expect, it } from "vitest";
+
 import { connectionPresentation } from "../../src/models/connection";
 import type { Connection, Snapshot, VaultFile } from "../../src/models/contracts";
 import {

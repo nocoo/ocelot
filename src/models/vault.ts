@@ -1,7 +1,7 @@
 import type { VaultFile } from "./contracts";
 
 export function canonicalPath(path: string): string | null {
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: Control characters are forbidden at the repository path boundary.
+  // eslint-disable-next-line no-control-regex -- Control characters are forbidden at the repository path boundary.
   if (!path || path.length > 1024 || /[\\\u0000-\u001f\u007f]/u.test(path)) return null;
   const segments = path.split("/");
   return segments.some((segment) => !segment || segment.startsWith(".")) ? null : path;

@@ -1,5 +1,6 @@
 import { TableOfContents, TableOfContentsItem } from "@nocoo/basalt/components/table-of-contents";
 import { useLayoutEffect, useRef } from "react";
+
 import type { Heading } from "../models/document";
 
 export function ReaderOutline({

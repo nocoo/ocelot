@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from "jose";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+
 import { publicKeys, verifyAccess } from "../../worker/auth";
 import {
   failure,
@@ -187,9 +188,9 @@ describe("Cloudflare Access JWT verification", () => {
     expect(response.status).toBe(503);
     await response.body?.cancel();
     expect(
-      await (await caches.open("ocelot-public-access-keys")).match(
-        `${config.ACCESS_TEAM_DOMAIN}/unavailable-certs`,
-      ),
+      await (
+        await caches.open("ocelot-public-access-keys")
+      ).match(`${config.ACCESS_TEAM_DOMAIN}/unavailable-certs`),
     ).toBeUndefined();
   });
 });

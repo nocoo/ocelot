@@ -25,6 +25,7 @@ import {
   Trash2,
 } from "@nocoo/basalt/icons";
 import { useEffect, useRef } from "react";
+
 import { connectionPresentation } from "../models/connection";
 import type { Scenario } from "../models/contracts";
 import { fileTitle } from "../models/vault";

@@ -7,6 +7,7 @@ import remarkParse from "remark-parse";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { parse as parseYaml } from "yaml";
+
 import { anchorId, headingSlug } from "./links";
 import { fileTitle } from "./vault";
 

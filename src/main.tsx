@@ -4,6 +4,7 @@ import "@fontsource-variable/source-serif-4/standard-italic.css";
 import "katex/dist/katex.min.css";
 import "./views/styles.css";
 import { createRoot } from "react-dom/client";
+
 import { ApiClient } from "./services/api";
 import { browserServices } from "./services/browser";
 import { ReaderViewModel } from "./viewmodels/reader";

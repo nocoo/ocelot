@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "bun:test";
+
 import type { RecentPage } from "../../src/models/contracts";
 import { ApiClient, ApiError } from "../../src/services/api";
 import { browserServices, readRoute } from "../../src/services/browser";
@@ -8,9 +9,11 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+const mockFetch = () => Object.assign(vi.fn<typeof fetch>(), { preconnect: fetch.preconnect });
+
 describe("HTTP client", () => {
   it("uses same-origin noncached requests without exposing credentials", async () => {
-    const transport = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ done: true }));
+    const transport = mockFetch().mockResolvedValue(Response.json({ done: true }));
     const api = new ApiClient(transport);
     const controller = new AbortController();
     expect(await api.request("/api/test", "POST", { example: "中文" }, controller.signal)).toEqual({
@@ -30,7 +33,9 @@ describe("HTTP client", () => {
     expect(JSON.stringify(transport.mock.calls)).not.toContain("Bearer");
   });
   it("maps every API operation to the expected endpoint", async () => {
-    const transport = vi.fn<typeof fetch>().mockImplementation(async () => Response.json({}));
+    const transport = mockFetch().mockImplementation(
+      Object.assign(async () => Response.json({}), { preconnect: fetch.preconnect }),
+    );
     vi.stubGlobal("fetch", transport);
     const api = new ApiClient();
     await api.session();
@@ -64,7 +69,7 @@ describe("HTTP client", () => {
     expect(transport.mock.calls[9][1]?.body).toBe('{"scenario":"expiring"}');
   });
   it("separates aborts, network failure, expired Access sessions and typed upstream errors", async () => {
-    const transport = vi.fn<typeof fetch>();
+    const transport = mockFetch();
     const api = new ApiClient(transport);
     const aborted = new DOMException("Cancelled", "AbortError");
     transport.mockRejectedValueOnce(aborted);
@@ -90,10 +95,10 @@ describe("HTTP client", () => {
   });
   it("sends the known tree so unchanged checks do not download the directory again", async () => {
     const unchanged = {
-      unchanged: true,
+      unchanged: true as const,
       repository: { id: 101, owner: "demo", name: "garden", branch: "main", private: true },
     };
-    const transport = vi.fn<typeof fetch>().mockResolvedValue(Response.json(unchanged));
+    const transport = mockFetch().mockResolvedValue(Response.json(unchanged));
     const api = new ApiClient(transport);
     expect(await api.sync(101, true, "a".repeat(40))).toEqual(unchanged);
     expect(transport).toHaveBeenCalledWith(

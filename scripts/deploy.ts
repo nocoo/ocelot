@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+
 import { version } from "../package.json";
 
 process.chdir(resolve(import.meta.dirname, ".."));
