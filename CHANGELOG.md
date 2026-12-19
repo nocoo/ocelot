@@ -2,6 +2,12 @@
 
 Release entries are generated from Git commits by `bun run release`.
 
+## [0.3.10] - 2026-12-19
+
+### Maintenance
+
+- migrate unit tooling to bun 1.5 ([b059bf8](https://github.com/nocoo/ocelot/commit/b059bf8c2ec7d5847a423b3df7e6ec88ee6a95de))
+
 ## [0.3.9] - 2026-12-18
 
 ### Changed
