@@ -49,14 +49,14 @@ Git tree/blob 数据。脚本和示例均不读取私人 Obsidian 仓库。
 ## 本地验收
 
 ```sh
-bun run check
+bun run verify
 bun run worker:check
 bun x playwright install chromium
 bun run test:e2e
 bun run check:security
 ```
 
-`check` 包含类型、Biome、非 View 完整覆盖率和生产前端构建。`worker:check`
+`verify` 包含静态检查（`check`：格式、lint、类型）、非 View 完整覆盖率和生产前端构建。`worker:check`
 只打包生产 Worker，不部署。Playwright 会构建前端，在 `27049 / 17049` 启动
 Vite preview 与独立 Wrangler，并重建 `.wrangler/e2e`；不会清空开发数据库。
 测试无需 Caddy 或本机证书；开发/测试 inspector 分别为 `38049 / 18049`。

@@ -7,7 +7,7 @@ Docs: [README](README.md) · [Contract](docs/01-product-contract.md) · [Deploy]
 
 - `bun run dev` runs local migrations + seed (`cf d1 migrations apply 00000000-0000-4000-8000-000000000002 --local --mode local`) and `cf dev --mode local` using synthetic repos (`cloudflare.config.ts` local mode, `worker/local.ts`, `mock/`, `fixtures/`), no PAT/CF account.
 - `bun run cf:typegen` (`cf workers types`) writes `.cloudflare/types/index.d.ts` (gitignored); `bun run typecheck` runs `bun run cf:typegen && bun check --no-script`.
-- `bun run format` / `bun run lint` run `bun fmt --check --no-script` and `bun lint --no-script --max-warnings=0` configured via `bunfig.toml` (Biome removed).
+- `bun run format` / `bun run lint` run `bun fmt --check --no-script` and `bun lint --no-script --max-warnings=0` configured via `bunfig.toml` (Biome removed); `bun run check` runs S1+S2 static checks (`format` + `lint` + `typecheck`), and `bun run verify` runs `check` + `test:coverage` + `build`.
 - `bun run test` / `bun run test:coverage` run `bun test` on `tests/unit` with LCOV output at `coverage/lcov.info` (enforced by `lcov_gate.ts` in CI); `bun run test:worker` runs `vitest run --config vitest.worker.config.ts` (`L2: Runtime`).
 - Local Git hooks live in `.githooks/` (`core.hooksPath=.githooks`; `husky` removed); probe pre-commit snapshot gate with `bun run test:l1-gate`.
 - `bun run build` runs `cf build` (Build Output v1 at `.cloudflare/output/v1/workers/default/`); `bun run worker:check` runs `cf deploy --prebuilt --dry-run`; prod D1 migrations use database UUID (`cf d1 migrations apply <DATABASE_UUID>`).
