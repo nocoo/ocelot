@@ -2,6 +2,12 @@
 
 Release entries are generated from Git commits by `bun run release`.
 
+## [0.3.11] - 2026-12-20
+
+### Maintenance
+
+- upgrade @nocoo/basalt to 3.7.0 ([46e1e5b](https://github.com/nocoo/ocelot/commit/46e1e5b9a8814e5beb6a97bb93e1964b752125b9))
+
 ## [0.3.10] - 2026-12-19
 
 ### Maintenance
