@@ -275,11 +275,6 @@ a {
   padding-top: 22px;
   padding-bottom: 10px;
 }
-.tree-caption > span:last-child {
-  font-weight: 400;
-  letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
-}
 .navigation-area {
   padding: 0 17px;
   overflow: hidden;
@@ -423,8 +418,7 @@ a {
   border-radius: 50%;
   background: var(--faint);
 }
-.connection-button.good .status-dot,
-.connection-shortcut.good .status-dot {
+.connection-button.good .status-dot {
   background: var(--good);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 8%, transparent);
 }
@@ -433,14 +427,8 @@ a {
   color: var(--warning);
   background: var(--warning-soft);
 }
-.connection-button.warning .status-dot,
-.connection-shortcut.warning .status-dot {
+.connection-button.warning .status-dot {
   background: var(--warning);
-}
-.connection-shortcut .status-dot {
-  position: absolute;
-  right: 9px;
-  bottom: 9px;
 }
 .space-identity {
   margin-top: 12px;

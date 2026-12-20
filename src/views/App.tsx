@@ -300,13 +300,15 @@ function Reader({ model }: { model: ReaderViewModel }) {
                 <span>搜索笔记</span>
               </SidebarSearch>
             </div>
-            <SidebarPartition className="tree-caption">
-              <span>知识库目录</span>
-              <span>
-                {snapshot
+            <SidebarPartition
+              className="tree-caption"
+              count={
+                snapshot
                   ? `${snapshot.files.filter((file) => isMarkdown(file.path)).length.toLocaleString()} 篇`
-                  : ""}
-              </span>
+                  : undefined
+              }
+            >
+              知识库目录
             </SidebarPartition>
           </div>
           {railCollapsed && (
@@ -392,10 +394,16 @@ function Reader({ model }: { model: ReaderViewModel }) {
                   className={`connection-shortcut ${connection.tone}`}
                   aria-label={`阅读连接：${connection.label}`}
                   title={connection.label}
+                  dot={
+                    connection.tone === "good"
+                      ? "success"
+                      : connection.tone === "warning"
+                        ? "warning"
+                        : "neutral"
+                  }
                   onClick={() => model.openDialog("connection")}
                 >
                   <Link2 size={18} />
-                  <span className="status-dot" />
                 </SidebarIconItem>
                 {avatar}
               </>
@@ -413,7 +421,7 @@ function Reader({ model }: { model: ReaderViewModel }) {
                 <SidebarUser
                   className="space-identity"
                   name={identity.name}
-                  email={identity.subtitle}
+                  subtitle={identity.subtitle}
                   avatar={avatar}
                   action={
                     <ShieldCheck
