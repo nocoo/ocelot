@@ -2,6 +2,12 @@
 
 Release entries are generated from Git commits by `bun run release`.
 
+## [0.3.12] - 2026-12-20
+
+### Maintenance
+
+- align check script with static gate ([ee63111](https://github.com/nocoo/ocelot/commit/ee631116a6f441d377d81f82a47be7b76fae8bd7))
+
 ## [0.3.11] - 2026-12-20
 
 ### Maintenance
