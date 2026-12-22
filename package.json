@@ -8,7 +8,7 @@
     "node": ">=22.12.0"
   },
   "overrides": {
-    "playwright-core": "1.66.0",
+    "playwright-core": "1.66.1",
     "dompurify": "3.5.0",
     "lodash-es": "4.18.1",
     "undici": "7.30.1",
@@ -16,7 +16,8 @@
     "sharp": "0.35.5",
     "source-map-js": "1.2.2",
     "ws": "8.23.0",
-    "zod": "4.6.6"
+    "zod": "4.6.6",
+    "parse5": "^8.1.1"
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
@@ -71,8 +72,8 @@
     "@axe-core/playwright": "4.14.1",
     "@cloudflare/vite-plugin": "2.0.3",
     "@cloudflare/vitest-plugin": "1.11.3",
-    "@cloudflare/workers-types": "5.20261129.1",
-    "@playwright/test": "1.66.0",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "4.3.5",
     "@types/bun": "1.5.0",
     "@types/hast": "3.0.5",
