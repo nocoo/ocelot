@@ -71,7 +71,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@cloudflare/vite-plugin": "2.2.3",
-    "@cloudflare/vitest-plugin": "1.11.3",
+    "@cloudflare/vitest-plugin": "1.13.2",
     "@cloudflare/workers-types": "5.20261217.1",
     "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "4.3.5",
