@@ -6,7 +6,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@nocoo/basalt/components/dialog";
+import { Empty } from "@nocoo/basalt/components/empty";
 import { Input } from "@nocoo/basalt/components/input";
+import { InputGroup } from "@nocoo/basalt/components/input-group";
+import { Kbd } from "@nocoo/basalt/components/kbd";
+import { SegmentControl } from "@nocoo/basalt/components/segment-control";
 import {
   ArrowUpRight,
   BookOpen,
@@ -110,9 +114,11 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
         {state.dialog === "recent" && <RecentNotes state={state} model={model} />}
         {state.dialog === "search" && (
           <>
-            <div className="dialog-search-field">
-              <Search size={18} aria-hidden="true" />
-              <Input
+            <InputGroup>
+              <InputGroup.Addon align="start">
+                <Search aria-hidden="true" />
+              </InputGroup.Addon>
+              <InputGroup.Input
                 ref={searchInput}
                 value={state.query}
                 onChange={(event) => model.setQuery(event.target.value)}
@@ -122,7 +128,7 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
                   if (event.key === "Enter" && results[0]) void model.selectNote(results[0].path);
                 }}
               />
-            </div>
+            </InputGroup>
             <section className="search-results" aria-label="搜索结果">
               <p className="section-eyebrow">
                 {state.query
@@ -147,19 +153,20 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
                 </Button>
               ))}
               {!results.length && (
-                <div className="dialog-empty">
-                  <Search size={25} aria-hidden="true" />
-                  <p>还没有找到这份笔记</p>
-                  <small>试试更短的标题，或目录中的一个词。</small>
-                </div>
+                <Empty
+                  size="sm"
+                  icon={<Search aria-hidden="true" />}
+                  title="还没有找到这份笔记"
+                  description="试试更短的标题，或目录中的一个词。"
+                />
               )}
             </section>
             <div className="dialog-footnote">
               <span>
-                <kbd>↵</kbd> 打开第一项
+                <Kbd>↵</Kbd> 打开第一项
               </span>
               <span>
-                <kbd>esc</kbd> 返回阅读
+                <Kbd>esc</Kbd> 返回阅读
               </span>
             </div>
           </>
@@ -229,7 +236,11 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
                   disabled={state.adding}
                   autoComplete="off"
                 />
-                <Button type="submit" disabled={state.adding || !state.repositoryInput.trim()}>
+                <Button
+                  type="submit"
+                  className="shrink-0"
+                  disabled={state.adding || !state.repositoryInput.trim()}
+                >
                   {state.adding ? <LoaderCircle size={16} className="spin" /> : <Plus size={16} />}
                   <span>{state.adding ? "正在连接" : "添加"}</span>
                 </Button>
@@ -239,12 +250,13 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
               <div className="local-suggestion">
                 <FlaskConical size={14} aria-hidden="true" />
                 <span>试试另一个示例：</span>
-                <button
-                  type="button"
+                <Button
+                  variant="link"
+                  size="sm"
                   onClick={() => model.setRepositoryInput("ocelot-demo/reading-room")}
                 >
                   ocelot-demo/reading-room
-                </button>
+                </Button>
               </div>
             )}
             <p className="subtle-note">
@@ -352,23 +364,17 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
                 </Button>
               ))}
             </fieldset>
-            <fieldset className="width-options" aria-label="正文宽度">
-              <legend>正文宽度</legend>
-              <Button
-                variant={state.fullWidth ? "outline" : "default"}
-                aria-pressed={!state.fullWidth}
-                onClick={() => model.setFullWidth(false)}
-              >
-                舒适行宽
-              </Button>
-              <Button
-                variant={state.fullWidth ? "default" : "outline"}
-                aria-pressed={state.fullWidth}
-                onClick={() => model.setFullWidth(true)}
-              >
-                全宽
-              </Button>
-            </fieldset>
+            <SegmentControl
+              legend="正文宽度"
+              appearance="surface"
+              fullWidth
+              value={state.fullWidth ? "full" : "comfortable"}
+              onValueChange={(value) => model.setFullWidth(value === "full")}
+              options={[
+                { value: "comfortable", label: "舒适行宽" },
+                { value: "full", label: "全宽" },
+              ]}
+            />
             <p className="subtle-note">偏好仅保存在这个浏览器，笔记内容不会写入本地存储。</p>
           </>
         )}

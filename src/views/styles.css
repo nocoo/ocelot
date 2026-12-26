@@ -701,12 +701,6 @@
   width: 1px;
   background: var(--hairline);
 }
-.article-tag {
-  color: var(--accent);
-  padding: 2px 6px;
-  background: color-mix(in srgb, var(--accent-soft) 70%, transparent);
-  border-radius: 4px;
-}
 .article-meta .read-only {
   margin-left: auto;
   font-size: 11px;
@@ -907,29 +901,7 @@
   overflow-x: auto;
   margin: 1.5em 0;
   border: 1px solid var(--hairline);
-  border-radius: 8px;
-}
-.prose table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: var(--basalt-font-sans);
-  font-size: max(11px, 0.73em);
-  line-height: 1.85;
-  letter-spacing: 0;
-}
-.prose th {
-  font-weight: 550;
-  text-align: left;
-  background: color-mix(in srgb, var(--accent-soft) 50%, var(--paper));
-}
-.prose td,
-.prose th {
-  padding: 11px 15px;
-  border-bottom: 1px solid var(--hairline);
-  min-width: 96px;
-}
-.prose tr:last-child td {
-  border-bottom: 0;
+  border-radius: var(--basalt-radius-md);
 }
 .prose aside[data-callout] {
   border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--hairline));
@@ -1348,15 +1320,6 @@
   font-size: 11px;
   flex-wrap: wrap;
 }
-.local-suggestion button {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  color: var(--accent);
-  font-size: 11px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .subtle-note {
   font-size: 11px;
   line-height: 1.85;
@@ -1470,32 +1433,6 @@
   border-radius: 8px;
   margin: 0;
 }
-.dialog-search-field {
-  display: flex;
-  align-items: center;
-  border: 1px solid var(--hairline);
-  padding: 0 12px;
-  gap: 8px;
-  border-radius: 10px;
-  color: var(--muted);
-  background: var(--rail);
-}
-.dialog-search-field:focus-within {
-  outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  outline-offset: 2px;
-}
-.dialog-search-field input {
-  border: 0;
-  box-shadow: none;
-  background: transparent;
-  height: 46px;
-  font-size: 12px;
-  padding: 0;
-}
-.dialog-search-field input:focus-visible {
-  outline: none;
-  box-shadow: none;
-}
 .search-results {
   max-height: min(470px, 52dvh);
   overflow-y: auto;
@@ -1544,35 +1481,16 @@
 }
 .dialog-footnote {
   display: flex;
-  gap: 22px;
+  gap: 24px;
   border-top: 1px solid var(--hairline);
-  padding: 13px 0 0;
+  padding: 12px 0 0;
   font-size: 11px;
   color: var(--muted);
 }
-.dialog-footnote kbd {
-  font-size: 11px;
-  color: var(--accent);
-  padding: 2px 4px;
-  border: 1px solid var(--hairline);
-  border-radius: 3px;
-  margin-right: 5px;
-}
-.dialog-empty {
-  text-align: center;
-  color: var(--muted);
-  padding: 36px 0 48px;
-}
-.dialog-empty > svg {
-  display: block;
-  margin: 0 auto 15px;
-}
-.dialog-empty p {
-  font-size: 13px;
-  color: var(--ink);
-}
-.dialog-empty small {
-  font-size: 11px;
+.dialog-footnote > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 .reading-sample {
   font-family: var(--serif);
@@ -1610,19 +1528,6 @@
 }
 .font-option-symbol {
   font-family: var(--serif);
-}
-.width-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 0;
-  margin: 0;
-  border: 0;
-}
-.width-options legend {
-  padding: 0 0 10px;
-  font-size: 12px;
-  color: var(--muted);
 }
 .mobile-outline {
   width: min(420px, calc(100vw - 32px));
@@ -1955,10 +1860,6 @@
   .prose pre {
     padding: 16px;
     font-size: max(11px, 0.72em);
-  }
-  .prose td,
-  .prose th {
-    padding: 9px 11px;
   }
   .prose aside[data-callout],
   .prose .note-embed {

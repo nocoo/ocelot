@@ -6,6 +6,7 @@ import {
 } from "@nocoo/basalt/components/app-header";
 import { AppMain, AppShell, AppSkipLink } from "@nocoo/basalt/components/app-shell";
 import { Avatar, AvatarFallback, AvatarImage } from "@nocoo/basalt/components/avatar";
+import { Badge } from "@nocoo/basalt/components/badge";
 import { Button } from "@nocoo/basalt/components/button";
 import {
   Dialog,
@@ -658,9 +659,7 @@ function Reader({ model }: { model: ReaderViewModel }) {
                         </span>
                         <span className="meta-divider" />
                         {reading.parsed.tags.map((tag) => (
-                          <span className="article-tag" key={tag}>
-                            {tag}
-                          </span>
+                          <Badge key={tag}>{tag}</Badge>
                         ))}
                         <span className="read-only">
                           <LockKeyhole size={12} aria-hidden="true" />

@@ -1,3 +1,11 @@
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@nocoo/basalt/components/table";
 import { BookOpen, FileQuestion, ImageOff } from "@nocoo/basalt/icons";
 import { lazy, memo, Suspense, useMemo } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
@@ -132,10 +140,21 @@ export const Markdown = memo(function Markdown({
       },
       table: ({ children }) => (
         // Scrollable table needs keyboard focus for horizontal scrolling.
-        <section className="table-scroll" tabIndex={0} aria-label="表格，可横向滚动">
-          <table>{children}</table>
+        <section
+          className="table-scroll"
+          data-basalt-table-container=""
+          data-edge="attached"
+          tabIndex={0}
+          aria-label="表格，可横向滚动"
+        >
+          <Table>{children}</Table>
         </section>
       ),
+      thead: ({ children }) => <TableHeader>{children}</TableHeader>,
+      tbody: ({ children }) => <TableBody>{children}</TableBody>,
+      tr: ({ children }) => <TableRow>{children}</TableRow>,
+      th: ({ children, align }) => <TableHead align={align}>{children}</TableHead>,
+      td: ({ children, align }) => <TableCell align={align}>{children}</TableCell>,
     }),
     [reading.embeds, onNavigate, onOpenImage],
   );
