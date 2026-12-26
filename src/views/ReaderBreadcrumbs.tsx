@@ -41,6 +41,7 @@ export function ReaderBreadcrumbs({
     label: (
       <Button
         variant="ghost"
+        size="sm"
         className="breadcrumb-button"
         aria-label={`在目录中定位 ${item.label}`}
         title={item.path || snapshot.repository.name}
@@ -57,7 +58,7 @@ export function ReaderBreadcrumbs({
           <Button
             ref={menuTrigger}
             variant="ghost"
-            size="icon"
+            size="icon-sm"
             className="breadcrumb-overflow"
             aria-label="浏览完整路径"
             title="浏览完整路径"

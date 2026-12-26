@@ -71,7 +71,6 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
     >
       <DialogContent
         size="lg"
-        className={`ocelot-dialog ${state.dialog === "search" ? "search-dialog" : ""}`}
         onOpenAutoFocus={(event) => {
           returnFocus.current =
             document.activeElement instanceof HTMLElement &&
@@ -193,7 +192,7 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
                     )}
                   </Button>
                   <Button
-                    size="icon"
+                    size="icon-sm"
                     variant="ghost"
                     className="remove-repository"
                     aria-label={`移除 ${repository.name}`}

@@ -18,7 +18,8 @@
   --basalt-muted: 210 16% 93%;
   --basalt-muted-foreground: 211 12% 40%;
   --basalt-border: 210 18% 88%;
-  --basalt-input: 210 18% 86%;
+  --basalt-input: 211 24% 20% / 0.22;
+  --basalt-input-hover: 211 24% 20% / 0.34;
   --basalt-font-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --basalt-font-display: var(--basalt-font-sans);
@@ -59,7 +60,8 @@
   --basalt-muted: 213 18% 19%;
   --basalt-muted-foreground: 210 13% 64%;
   --basalt-border: 214 19% 22%;
-  --basalt-input: 214 18% 26%;
+  --basalt-input: 209 19% 87% / 0.2;
+  --basalt-input-hover: 209 19% 87% / 0.32;
   --paper: #151c24;
   --ink: #d8e0e7;
   --muted: #9aaab8;
@@ -75,42 +77,44 @@
   --mark-paper: #182736;
   --shadow: 0 16px 40px -18px #0005, 0 2px 4px #0002;
 }
-* {
-  box-sizing: border-box;
-}
-html,
-body,
-#root {
-  height: 100%;
-  margin: 0;
-}
-body {
-  font-family: var(--basalt-font-sans);
-  color: var(--ink);
-  background: var(--rail);
-  -webkit-font-smoothing: antialiased;
-}
-button,
-input,
-select {
-  font: inherit;
-}
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-button {
-  cursor: pointer;
-}
-a {
-  color: inherit;
-}
-::selection {
-  background: #9ebed151;
-}
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    font-family: var(--basalt-font-sans);
+    color: var(--ink);
+    background: var(--rail);
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  a {
+    color: inherit;
+  }
+  ::selection {
+    background: #9ebed151;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 .ocelot-shell {
   height: 100dvh;
@@ -207,19 +211,6 @@ a {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.version-pill {
-  flex-shrink: 0;
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0;
-  color: hsl(var(--basalt-muted-foreground));
-  background: hsl(var(--basalt-secondary));
-  border: 0;
-}
 .sidebar-tools {
   padding: 12px 18px 0;
   display: grid;
@@ -227,22 +218,21 @@ a {
 }
 .repository-switch {
   width: 100%;
-  height: 62px;
-  padding: 11px;
+  height: auto;
+  min-height: 60px;
+  padding: 12px;
   display: flex;
-  gap: 10px;
-  border-radius: 11px;
-  background: var(--paper);
-  box-shadow: 0 2px 5px #23364803;
+  justify-content: flex-start;
+  gap: 12px;
   text-align: left;
 }
 .repo-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 33px;
-  height: 33px;
-  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--basalt-radius-sm);
   background: var(--accent-soft);
   color: var(--accent);
   flex-shrink: 0;
@@ -280,10 +270,6 @@ a {
   overflow: hidden;
   min-height: 0;
   flex: 1 1 0;
-}
-.tree-empty {
-  padding: 28px 12px;
-  line-height: 1.7;
 }
 .recent-notes {
   min-width: 0;
@@ -509,14 +495,12 @@ a {
   color: var(--ink);
 }
 .breadcrumb-button {
-  height: 30px;
   max-width: 160px;
   width: 100%;
   min-width: 0;
   padding: 0 4px;
   font-size: 12px;
   color: var(--muted);
-  background: transparent;
 }
 .breadcrumb-button > span {
   overflow: hidden;
@@ -524,8 +508,6 @@ a {
   white-space: nowrap;
 }
 .breadcrumb-overflow {
-  width: 30px;
-  height: 30px;
   color: var(--muted);
 }
 .breadcrumb-menu {
@@ -590,10 +572,7 @@ a {
   flex: 1;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--hairline);
   background: var(--paper);
-  border-radius: 13px;
-  box-shadow: var(--shadow);
   position: relative;
 }
 .reading-scroll {
@@ -626,15 +605,14 @@ a {
 }
 .back-to-top {
   position: absolute;
-  right: 18px;
-  bottom: 18px;
+  right: 16px;
+  bottom: 16px;
   z-index: 2;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background: var(--paper);
+  border-radius: var(--basalt-radius-full);
   color: var(--accent);
-  box-shadow: var(--shadow);
+  box-shadow: var(--basalt-shadow-floating);
 }
 .raw-markdown {
   margin: 0;
@@ -1305,38 +1283,8 @@ a {
 .empty-reading button {
   font-size: 12px;
 }
-.ocelot-dialog {
-  border-radius: 16px;
-  padding: 28px;
-  background: var(--paper);
-  box-shadow:
-    0 22px 100px -25px #142b4659,
-    0 3px 12px #132d4212;
-  width: min(540px, calc(100vw - 32px));
-  border: 1px solid var(--hairline);
-}
-.ocelot-dialog h2 {
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.4px;
-}
-.ocelot-dialog h2 + p {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin-top: 5px;
-}
-.ocelot-dialog input {
-  border-radius: 8px;
-  font-size: 11px;
-  height: 38px;
-  background: var(--paper);
-}
-.ocelot-dialog button {
-  border-radius: 8px;
-}
 .repository-list {
-  margin: 21px -5px 15px;
+  margin: 0 -4px;
 }
 .repository-row {
   display: flex;
@@ -1346,7 +1294,8 @@ a {
 .repository-open {
   flex: 1;
   justify-content: flex-start;
-  height: 67px;
+  height: auto;
+  min-height: 64px;
   text-align: left;
   gap: 11px;
   padding: 9px;
@@ -1367,8 +1316,6 @@ a {
   font-weight: 400;
 }
 .remove-repository {
-  width: 30px;
-  height: 30px;
   color: var(--faint);
 }
 .remove-repository:hover {
@@ -1376,7 +1323,6 @@ a {
   background: var(--warning-soft);
 }
 .add-repository {
-  margin-top: 18px;
   padding-top: 21px;
   border-top: 1px solid var(--hairline);
 }
@@ -1394,13 +1340,7 @@ a {
   align-items: center;
   gap: 8px;
 }
-.add-repository button {
-  font-size: 11px;
-  height: 38px;
-  padding: 0 12px;
-}
 .local-suggestion {
-  margin-top: 14px;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -1421,7 +1361,7 @@ a {
   font-size: 11px;
   line-height: 1.85;
   color: var(--muted);
-  margin: 20px 0 0;
+  margin: 0;
   display: flex;
   gap: 6px;
   align-items: flex-start;
@@ -1434,7 +1374,6 @@ a {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  margin-top: 24px;
   padding: 20px 18px;
   border-radius: 10px;
   border: 1px solid var(--hairline);
@@ -1461,7 +1400,7 @@ a {
   line-height: 1.9;
 }
 .connection-details {
-  margin: 24px 0;
+  margin: 0;
 }
 .connection-details > div {
   display: flex;
@@ -1517,15 +1456,10 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 22px;
 }
 .dialog-actions > span {
   font-size: 11px;
   color: var(--muted);
-}
-.dialog-actions button {
-  font-size: 11px;
-  height: 35px;
 }
 .dialog-error {
   font-size: 11px;
@@ -1534,15 +1468,11 @@ a {
   color: var(--warning);
   background: var(--warning-soft);
   border-radius: 8px;
-  margin: 18px 0 0;
-}
-.search-dialog {
-  padding-bottom: 14px;
+  margin: 0;
 }
 .dialog-search-field {
   display: flex;
   align-items: center;
-  margin: 21px 0 10px;
   border: 1px solid var(--hairline);
   padding: 0 12px;
   gap: 8px;
@@ -1615,7 +1545,6 @@ a {
 .dialog-footnote {
   display: flex;
   gap: 22px;
-  margin-top: 11px;
   border-top: 1px solid var(--hairline);
   padding: 13px 0 0;
   font-size: 11px;
@@ -1649,7 +1578,7 @@ a {
   font-family: var(--serif);
   text-align: center;
   padding: 40px 12px 35px;
-  margin: 25px 0;
+  margin: 0;
   background: var(--rail);
   border-radius: 10px;
   transition: font-size 160ms;
@@ -1687,7 +1616,7 @@ a {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding: 0;
-  margin: 24px 0 0;
+  margin: 0;
   border: 0;
 }
 .width-options legend {
@@ -1695,14 +1624,10 @@ a {
   font-size: 12px;
   color: var(--muted);
 }
-.ocelot-dialog.mobile-outline {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.mobile-outline {
   width: min(420px, calc(100vw - 32px));
   max-height: calc(100dvh - 80px);
   overflow: hidden;
-  padding: 20px;
 }
 .outline-dialog-header,
 .lightbox-toolbar {
@@ -1720,15 +1645,11 @@ a {
 .mobile-outline .article-outline > p {
   display: none;
 }
-.ocelot-dialog.image-lightbox {
-  width: calc(100vw - 40px);
+.image-lightbox {
+  width: calc(100vw - 32px);
   max-width: none;
-  height: calc(100dvh - 40px);
+  height: calc(100dvh - 32px);
   max-height: none;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 20px;
   overflow: hidden;
 }
 .lightbox-stage {
@@ -1781,15 +1702,12 @@ a {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 9px;
-  margin-top: 24px;
 }
 .scenario-grid button {
   justify-content: flex-start;
   font-size: 11px;
-  height: 38px;
 }
 .mock-stats {
-  margin-top: 20px;
   padding-top: 17px;
   border-top: 1px solid var(--hairline);
   display: flex;
@@ -1996,9 +1914,6 @@ a {
   .island-wrap {
     padding: 0 8px;
   }
-  .reading-island {
-    border-radius: 10px;
-  }
   .reading-grid {
     display: block;
     padding: 34px 24px 26px;
@@ -2073,13 +1988,6 @@ a {
   .reader-error > svg {
     display: none;
   }
-  .ocelot-dialog {
-    padding: 25px 21px;
-    max-height: 90dvh;
-  }
-  .ocelot-dialog h2 {
-    font-size: 18px;
-  }
   .repository-open {
     padding-left: 0;
   }
@@ -2119,13 +2027,19 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .ocelot-sidebar > [role="separator"]::after,
+  .prose a,
+  .article-outline a,
+  .outline-marker,
+  .reading-progress i,
+  .reading-sample {
+    transition: none;
+  }
+  .shimmer,
+  .spin,
+  .loading-line,
+  .loading-line::after {
+    animation: none;
   }
   .shimmer {
     background: var(--accent-soft);

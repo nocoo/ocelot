@@ -275,7 +275,7 @@ function Reader({ model }: { model: ReaderViewModel }) {
           <div className="sidebar-expanded" hidden={railCollapsed}>
             <div className="sidebar-tools">
               <Button
-                variant="outline"
+                variant="secondary"
                 className="repository-switch"
                 onClick={() => model.openDialog("repositories")}
               >
@@ -292,11 +292,7 @@ function Reader({ model }: { model: ReaderViewModel }) {
                 </span>
                 <ChevronsUpDown size={14} aria-hidden="true" />
               </Button>
-              <SidebarSearch
-                className="border border-basalt-border"
-                onClick={() => model.openDialog("search")}
-                disabled={!snapshot}
-              >
+              <SidebarSearch onClick={() => model.openDialog("search")} disabled={!snapshot}>
                 <span>搜索笔记</span>
               </SidebarSearch>
             </div>
@@ -360,7 +356,7 @@ function Reader({ model }: { model: ReaderViewModel }) {
               </div>
             ) : (
               <Empty
-                className="tree-empty"
+                size="sm"
                 icon={<BookOpen aria-hidden="true" />}
                 title={
                   state.error
@@ -748,7 +744,7 @@ function Reader({ model }: { model: ReaderViewModel }) {
               </div>
               {reading && (
                 <Button
-                  variant="outline"
+                  variant="secondary"
                   size="icon"
                   className="back-to-top"
                   aria-label="回到文章顶部"
@@ -799,7 +795,7 @@ function Reader({ model }: { model: ReaderViewModel }) {
       </AppShell>
       <Dialog open={state.outlineOpen} onOpenChange={(open) => model.setOutlineOpen(open)}>
         <DialogContent
-          className="ocelot-dialog mobile-outline"
+          className="mobile-outline"
           showCloseButton={false}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
