@@ -2,6 +2,29 @@
 
 Release entries are generated from Git commits by `bun run release`.
 
+## [0.3.13] - 2026-12-29
+
+### Maintenance
+
+- override parse5 to ^8.1.1 for GHSA-wp8c-jm64-5g84 (#138) ([7a1910f](https://github.com/nocoo/ocelot/commit/7a1910f476d33eeb1c931933cb9d8cb864a3e539))
+- bump @cloudflare/workers-types from 5.20261129.1 to 5.20261217.1 (#110) ([4cc2efa](https://github.com/nocoo/ocelot/commit/4cc2efa1cfe58ff162259a63613c9e75b1b30d94))
+- bump @playwright/test from 1.66.0 to 1.66.1 (#135) ([d61d460](https://github.com/nocoo/ocelot/commit/d61d460b83ba8e74261c6c5ff0e4c8e9af17b27a))
+- Merge pull request #139 from nocoo/chore/deps-20261222 ([29d4ee7](https://github.com/nocoo/ocelot/commit/29d4ee7f9694ed1de81710272701d5ab19c75689))
+- bump base-ci to v2026.29 ([045b9dc](https://github.com/nocoo/ocelot/commit/045b9dc1d3df3301b9546fca695d581d9b10f567))
+- bump vulnerable es-toolkit/hono for G2 OSV gate ([a2ce64b](https://github.com/nocoo/ocelot/commit/a2ce64bff75aa1eea46706ce54b989883f382f0b))
+- Merge pull request #141 from nocoo/chore/base-ci-v2026-29 ([ba70c86](https://github.com/nocoo/ocelot/commit/ba70c867598ca05718215bca03d2aa38c244c65c))
+- bump vite from 8.4.2 to 8.4.5 ([eeb5631](https://github.com/nocoo/ocelot/commit/eeb56313a0db0719817bb6cba8bc1cd490c08b08))
+- bump @cloudflare/vite-plugin from 2.0.3 to 2.2.3 ([641b503](https://github.com/nocoo/ocelot/commit/641b503e4176902db23a42bfb38a78534a39c1e3))
+- bump @cloudflare/vitest-plugin from 1.11.3 to 1.13.2 ([347abcd](https://github.com/nocoo/ocelot/commit/347abcda87bb64999c03cf701df0f292c7d3c4cd))
+- bump @pierre/trees from 1.0.0-beta.6 to 1.5.0 ([d482afe](https://github.com/nocoo/ocelot/commit/d482afe8f589b5d021cde39be634d78362111d50))
+- Merge pull request #142 from nocoo/chore/deps-20261224 ([9137541](https://github.com/nocoo/ocelot/commit/9137541b02695d7e2243f2e45ce826ff800d2fef))
+- bump @nocoo/basalt to ^3.8.0 ([27c0962](https://github.com/nocoo/ocelot/commit/27c0962f57396dab601a562f0721cafb7487c11f))
+- bump @nocoo/basalt to ^3.10.0 ([531710a](https://github.com/nocoo/ocelot/commit/531710ac8e01e487415c9ed42f11be524e3362a8))
+- strip reduced-motion !important hacks and Basalt visual overrides ([b7a9f5f](https://github.com/nocoo/ocelot/commit/b7a9f5fef19b306795dd790c5c63b1f375039d87))
+- migrate bare controls, tags, kbd, and width toggle to Basalt primitives ([83d38c2](https://github.com/nocoo/ocelot/commit/83d38c2d1d9729dc3aa657d6de8758ccc0a773c6))
+- normalize spacing to 4px ladder and align Basalt radius tokens ([94f2d51](https://github.com/nocoo/ocelot/commit/94f2d51512f99f5ee946395bb55c8f7bdbf48b4d))
+- align /api/live with system1-live ([69f8994](https://github.com/nocoo/ocelot/commit/69f899430dc6ad67a8bf84a879a9039e30fc994d))
+
 ## [0.3.12] - 2026-12-20
 
 ### Maintenance
