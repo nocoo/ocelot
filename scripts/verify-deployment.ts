@@ -20,6 +20,32 @@ assertDeploymentTag(
   `v${version}-${revision}`,
 );
 await verifyAccessDomain();
+const live = await fetch("https://ocelot.hexly.ai/api/live", {
+  redirect: "manual",
+  signal: AbortSignal.timeout(10_000),
+});
+if (
+  live.status !== 200 ||
+  live.headers.get("content-type")?.toLowerCase() !== "application/json; charset=utf-8" ||
+  live.headers.get("cache-control") !== "no-store" ||
+  live.headers.get("x-robots-tag") !== "noindex" ||
+  live.headers.get("x-content-type-options") !== "nosniff"
+) {
+  throw new Error("Production /api/live must return uncached HTTP 200 with required headers.");
+}
+const liveBody = (await live.json()) as {
+  status?: string;
+  version?: string;
+  checks?: { db?: string; cache?: string };
+};
+if (
+  liveBody.status !== "ok" ||
+  liveBody.version !== version ||
+  liveBody.checks?.db !== "ok" ||
+  liveBody.checks?.cache !== "ok"
+) {
+  throw new Error("Production /api/live body does not match expected healthy contract.");
+}
 console.info(
-  `Verified Ocelot v${version}, Git ${revision}, Worker ${id}, and the Access login boundary.`,
+  `Verified Ocelot v${version}, Git ${revision}, Worker ${id}, /api/live health, and the Access login boundary.`,
 );

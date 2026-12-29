@@ -4,13 +4,78 @@ import { HttpError, json, readJson, requireSameOrigin, securityHeaders } from ".
 import { authorAvatar, authorProfile } from "./profile";
 import { connection, VaultStore } from "./store";
 
+const LIVE_TIMEOUT_MS = 2_000;
+
+// Limits handler wait time against a shared deadline; does not cancel in-flight D1 queries.
+async function withDeadline<T>(promise: Promise<T>, deadline: number): Promise<T> {
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) throw new Error("live_timeout");
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("live_timeout")), remaining);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+
 export function isPublicLive(request: Request): boolean {
   return request.method === "GET" && new URL(request.url).pathname === "/api/live";
 }
 
-export function publicLive(): Response {
-  const response = securityHeaders(json({ status: "ok", version }));
+function logLiveError(code: string, detail: string): void {
+  // eslint-disable-next-line no-console
+  console.error(code, detail);
+}
+
+export async function publicLive(
+  env: Pick<Bindings, "DB" | "CACHE">,
+  timeoutMs = LIVE_TIMEOUT_MS,
+): Promise<Response> {
+  const deadline = Date.now() + timeoutMs;
+  const checks: Record<string, "ok" | "error"> = {};
+  let healthy = true;
+
+  if (!env?.DB) {
+    checks.db = "error";
+    healthy = false;
+    logLiveError("live_check_missing_binding", "DB");
+  } else {
+    try {
+      const row = await withDeadline(
+        env.DB.prepare("SELECT 1 AS ok").first<{ ok: number }>(),
+        deadline,
+      );
+      if (row?.ok !== 1) throw new Error("unexpected_result");
+      checks.db = "ok";
+    } catch (err) {
+      checks.db = "error";
+      healthy = false;
+      logLiveError("live_check_db_failed", err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  if (!env?.CACHE) {
+    checks.cache = "error";
+    healthy = false;
+    logLiveError("live_check_missing_binding", "CACHE");
+  } else {
+    checks.cache = "ok";
+  }
+
+  const response = securityHeaders(
+    Response.json(
+      { status: healthy ? "ok" : "down", version, checks },
+      { status: healthy ? 200 : 503 },
+    ),
+  );
+  response.headers.set("Content-Type", "application/json; charset=utf-8");
   response.headers.set("Cache-Control", "no-store");
+  response.headers.set("X-Robots-Tag", "noindex");
   return response;
 }
 

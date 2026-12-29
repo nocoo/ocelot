@@ -7,7 +7,7 @@ import { cleanup } from "./store";
 export default {
   async fetch(request: Request, env: WorkerBindings) {
     try {
-      if (isPublicLive(request)) return publicLive();
+      if (isPublicLive(request)) return publicLive(env);
       const email = await verifyAccess(request, env);
       const response = new URL(request.url).pathname.startsWith("/api/")
         ? await handleApi(request, env, email)

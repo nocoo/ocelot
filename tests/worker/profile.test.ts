@@ -236,8 +236,15 @@ describe("optional author profiles behind Access", () => {
       bindings,
     );
     expect(live.status).toBe(200);
-    expect(await live.json()).toEqual({ status: "ok", version });
+    expect(await live.json()).toEqual({
+      status: "ok",
+      version,
+      checks: { db: "ok", cache: "ok" },
+    });
+    expect(live.headers.get("Content-Type")).toBe("application/json; charset=utf-8");
     expect(live.headers.get("Cache-Control")).toBe("no-store");
+    expect(live.headers.get("X-Robots-Tag")).toBe("noindex");
+    expect(live.headers.get("X-Content-Type-Options")).toBe("nosniff");
     const mutatingLive = await production.fetch(
       new Request("https://reader.test/api/live", { method: "POST" }),
       bindings,

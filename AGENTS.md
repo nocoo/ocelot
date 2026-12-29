@@ -16,7 +16,7 @@ Docs: [README](README.md) · [Contract](docs/01-product-contract.md) · [Deploy]
 ## Invariants
 
 - Vaults stay read-only (prefs/cache never authorize writes); public repo uses synthetic fixtures—no creds/private data.
-- Verify Access JWT + `OWNER_EMAIL` on all asset/API/avatar/cache reads except `GET /api/live`; separate Access from GitHub PATs.
+- Verify Access JWT + `OWNER_EMAIL` on all asset/API/avatar/cache reads except `GET /api/live`; separate Access from GitHub PATs. For `/api/live` and monitoring setup, use `system1-live`.
 - Disable `workers.dev`/previews; prod (`worker/index.ts`, default mode in `cloudflare.config.ts`) never imports `worker/local.ts`, `mock/`, test controls.
 - `GITHUB_TOKEN` (+ `GITHUB_TOKEN_EXPIRES_AT`) in Worker Secrets only (`cf workers secrets update GITHUB_TOKEN --worker ocelot`)—never vars/`VITE_*`/storage/assets/logs; missing PAT fails closed.
 - Profile lookup sends email SHA-256 decoupled from reading; proxy allowed raster avatar origin only (bounded size + CSP).

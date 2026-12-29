@@ -25,11 +25,22 @@ describe("local API boundaries and scenarios", () => {
     expect((await api("/api/session")).status).toBe(200);
     const live = await api("/api/live");
     expect(live.status).toBe(200);
-    expect(await live.json()).toEqual({ status: "ok", version });
+    expect(await live.json()).toEqual({
+      status: "ok",
+      version,
+      checks: { db: "ok", cache: "ok" },
+    });
+    expect(live.headers.get("Content-Type")).toBe("application/json; charset=utf-8");
     expect(live.headers.get("Cache-Control")).toBe("no-store");
+    expect(live.headers.get("X-Robots-Tag")).toBe("noindex");
+    expect(live.headers.get("X-Content-Type-Options")).toBe("nosniff");
     const anonymousLive = await local.fetch(new Request("http://127.0.0.1/api/live"), env);
     expect(anonymousLive.status).toBe(200);
-    expect(await anonymousLive.json()).toEqual({ status: "ok", version });
+    expect(await anonymousLive.json()).toEqual({
+      status: "ok",
+      version,
+      checks: { db: "ok", cache: "ok" },
+    });
     expect(await (await api("/api/profile")).json()).toEqual({ name: null, avatar: null });
     expect((await api("/api/avatar")).status).toBe(404);
     expect(await (await api("/api/repositories")).json()).toEqual([]);
