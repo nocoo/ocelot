@@ -1,4 +1,4 @@
-import { Breadcrumbs } from "@nocoo/basalt/components/breadcrumbs";
+import type { BreadcrumbItem } from "@nocoo/basalt/components/breadcrumbs";
 import { Button } from "@nocoo/basalt/components/button";
 import {
   DropdownMenu,
@@ -12,7 +12,7 @@ import { useRef } from "react";
 import type { Snapshot } from "../models/contracts";
 import { ancestorDirectories, fileTitle } from "../models/vault";
 
-export function ReaderBreadcrumbs({
+export function useReaderBreadcrumbs({
   snapshot,
   path,
   compact,
@@ -22,27 +22,27 @@ export function ReaderBreadcrumbs({
   path: string | undefined;
   compact: boolean;
   onReveal: (path: string) => void;
-}) {
+}): BreadcrumbItem[] {
   const pendingReveal = useRef<string | null>(null);
   const menuTrigger = useRef<HTMLButtonElement>(null);
-  const current = {
+  const current: BreadcrumbItem = {
     label: (
       <span className="breadcrumb-current" title={path}>
         {path ? fileTitle(path) : "阅读空间"}
       </span>
     ),
   };
-  if (!snapshot) return <Breadcrumbs className="reader-breadcrumbs" items={[current]} />;
+  if (!snapshot) return [current];
   const ancestors = [
     { path: "", label: snapshot.repository.name },
     ...ancestorDirectories(path ?? ""),
   ];
-  const directory = (item: (typeof ancestors)[number]) => ({
+  const directory = (item: (typeof ancestors)[number]): BreadcrumbItem => ({
     label: (
       <Button
         variant="ghost"
         size="sm"
-        className="breadcrumb-button"
+        className="breadcrumb-button shrink"
         aria-label={`在目录中定位 ${item.label}`}
         title={item.path || snapshot.repository.name}
         onClick={() => onReveal(item.path)}
@@ -51,7 +51,7 @@ export function ReaderBreadcrumbs({
       </Button>
     ),
   });
-  const overflow = {
+  const overflow: BreadcrumbItem = {
     label: (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -104,5 +104,5 @@ export function ReaderBreadcrumbs({
     : ancestors.length > 3
       ? [directory(ancestors[0]), overflow, directory(ancestors[ancestors.length - 1])]
       : ancestors.map(directory);
-  return <Breadcrumbs className="reader-breadcrumbs" items={[...items, current]} />;
+  return [...items, current];
 }

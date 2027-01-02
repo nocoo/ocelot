@@ -60,7 +60,7 @@ export function RecentNotes({
         <ol className="recent-list">
           {(preview ? recent.items.slice(0, 5) : recent.items).map((note) => (
             <li key={note.path}>
-              <Button variant="ghost" asChild className="recent-link">
+              <Button variant="ghost" asChild className="recent-link shrink whitespace-normal">
                 <a
                   href={routeUrl(snapshot.repository.id, note.path)}
                   onClick={(event) => {

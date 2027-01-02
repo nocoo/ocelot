@@ -139,7 +139,7 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
                 <Button
                   variant="ghost"
                   key={file.path}
-                  className="search-result"
+                  className="search-result min-w-0 shrink whitespace-normal"
                   onClick={() => {
                     void model.selectNote(file.path);
                   }}
@@ -178,7 +178,7 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
                 <div className="repository-row" key={repository.id}>
                   <Button
                     variant="ghost"
-                    className="repository-open"
+                    className="repository-open min-w-0 shrink whitespace-normal"
                     onClick={() => {
                       void model.selectRepository(repository.id);
                     }}
@@ -236,11 +236,7 @@ export function Dialogs({ state, model }: { state: ReaderState; model: ReaderVie
                   disabled={state.adding}
                   autoComplete="off"
                 />
-                <Button
-                  type="submit"
-                  className="shrink-0"
-                  disabled={state.adding || !state.repositoryInput.trim()}
-                >
+                <Button type="submit" disabled={state.adding || !state.repositoryInput.trim()}>
                   {state.adding ? <LoaderCircle size={16} className="spin" /> : <Plus size={16} />}
                   <span>{state.adding ? "正在连接" : "添加"}</span>
                 </Button>
