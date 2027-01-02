@@ -2,6 +2,26 @@
 
 Release entries are generated from Git commits by `bun run release`.
 
+## [0.3.14] - 2027-01-02
+
+### Maintenance
+
+- bump cf from 1.1.0 to 1.4.0 ([e87b60e](https://github.com/nocoo/ocelot/commit/e87b60ea720b37c6e24864e735e49d353b6b9026))
+- bump @vitejs/plugin-react from 6.3.1 to 6.4.0 ([ff6ee2c](https://github.com/nocoo/ocelot/commit/ff6ee2c553c01570fd3f1e7b56b6e428057010c4))
+- bump vite from 8.4.5 to 8.4.6 ([28205c4](https://github.com/nocoo/ocelot/commit/28205c45f85c744c78bda32adb246cbd05340b7d))
+- bump ws override from 8.23.0 to 8.23.4 ([c894d63](https://github.com/nocoo/ocelot/commit/c894d639094506a4a9f0e0e18f198b08ea23449c))
+- Merge pull request #149 from nocoo/chore/deps-20270101 ([9238ce5](https://github.com/nocoo/ocelot/commit/9238ce55c36451880bb62b6d4743ebf8d4ad3082))
+- bump @nocoo/basalt to ^3.10.5 ([cdaf133](https://github.com/nocoo/ocelot/commit/cdaf1336cec60185ac56196451d714b8c8ee119d))
+- Merge pull request #151 from nocoo/chore/basalt-3.10.5 ([4e61ea2](https://github.com/nocoo/ocelot/commit/4e61ea2240e837ff15fdb509a539cee409cd5c6f))
+
+### Fixes
+
+- adopt Basalt 3.10.5 responsive mobile shell and Safari polish ([382c176](https://github.com/nocoo/ocelot/commit/382c176c2174b7b0262d6918f822eb3f3530c99a))
+
+### Tests
+
+- skip scroll-driven timelines in settleMotion ([125495e](https://github.com/nocoo/ocelot/commit/125495e018a3f73d316ecfdb199ad7e804932d35))
+
 ## [0.3.13] - 2026-12-29
 
 ### Maintenance
