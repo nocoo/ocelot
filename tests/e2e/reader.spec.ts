@@ -47,7 +47,11 @@ async function settleMotion(page: Page) {
   await page.evaluate(async () => {
     const finite = document
       .getAnimations()
-      .filter((animation) => animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY);
+      .filter(
+        (animation) =>
+          animation.timeline === document.timeline &&
+          animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY,
+      );
     await Promise.allSettled(finite.map((animation) => animation.finished));
   });
 }
